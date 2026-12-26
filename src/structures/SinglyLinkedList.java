@@ -90,6 +90,8 @@ public class SinglyLinkedList<T> {
      * Swaps the head of a node for its next as the new head
      */
     public void removeHead () {
+        if(isEmpty()) return;
+
         Node<T> node = this.head;
         this.head = node.next;
         --size;
@@ -99,6 +101,11 @@ public class SinglyLinkedList<T> {
      * Loops to the end node that still has a next and removes the next
      */
     public void removeTail () {
+        if(this.size <= 1) {
+            removeHead(); // no node before the tail
+            return;
+        }
+
         Node<T> node = this.head;
         while(node.next.next != null) {
             node = node.next;
@@ -112,15 +119,19 @@ public class SinglyLinkedList<T> {
      * and changing the address of prior node's next into deleted node's next
      */
     public void removeByIndex (int index) {
-        Node<T> n = this.head;
-        for(int i = 0; i < size; i++) {
-            if(i + 1 == index) {
-                Node<T> deletedNode = n.next;
-                n.next = deletedNode.next;
-            } else {
-                n = n.next;
-            }
+        if(index < 0 || index >= this.size) return;
+
+        if(index == 0) {
+            removeHead();
+            return;
         }
+
+        // stop at the node before the one to delete
+        Node<T> n = this.head;
+        for(int i = 0; i < index - 1; i++) {
+            n = n.next;
+        }
+        n.next = n.next.next;
         --size;
     }
 

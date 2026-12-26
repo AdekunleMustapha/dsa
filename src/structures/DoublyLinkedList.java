@@ -60,7 +60,11 @@ public class DoublyLinkedList <T>{
         if(isEmpty()) return false;
 
         Node<T> n = this.tail.prev;
-        n.next = null;
+        if(n == null) {
+            this.head = null; // that was the only element
+        } else {
+            n.next = null;
+        }
         this.tail = n;
         --size;
         return true;
@@ -70,16 +74,21 @@ public class DoublyLinkedList <T>{
         if(isEmpty()) return false;
 
         Node<T> n = this.head.next;
-        n.prev = null;
+        if(n == null) {
+            this.tail = null; // that was the only element
+        } else {
+            n.prev = null;
+        }
         this.head = n;
         --size;
         return true;
     }
 
     public boolean removeAt(int index) {
-        if(isEmpty()) return false;
+        if(index < 0 || index >= this.size) return false;
 
         if(index == 0) return this.removeFirst();
+        if(index == this.size - 1) return this.removeLast();
 
         Node<T> n = this.head;
         for(int i = 0; i < index; i++) {

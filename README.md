@@ -38,13 +38,7 @@ java -cp out Main
 
 `Main.java` is a small demo. Edit it to try the other structures.
 
-## Known issues
-
-- Removing a binary search tree node that has children can fail.
-- `AdjacencyList.removeEdge` does not remove the edge yet.
-- Some linked list removals fail at the edges, such as removing the only item in the doubly linked list.
-
 ## Next steps
 
-- Fix the known issues and add unit tests for every structure
+- Unit tests for every structure
 - Heaps, tries and shortest-path algorithms

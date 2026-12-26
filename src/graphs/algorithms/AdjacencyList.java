@@ -90,7 +90,7 @@ public class AdjacencyList<K> implements IGraph<K> {
     }
 
     /**
-     * Removes the last element in the linked list of the src array list index
+     * Removes the edge from src to dst, if there is one
      */
     @Override
     public boolean removeEdge(K src, K dst) {
@@ -100,9 +100,10 @@ public class AdjacencyList<K> implements IGraph<K> {
 
         LinkedList<Node<K>> currentList = this.arrayList.get(srcIndex);
 
-        for(Node<K> dstNode : currentList) {
-            if(java.util.Objects.equals(dstNode, new Node<K>(dst))) {
-                currentList.remove(dstNode);
+        // starts from 1 because the first element is the src node itself, not an edge
+        for(int i = 1; i < currentList.size(); i++) {
+            if(java.util.Objects.equals(currentList.get(i).name, dst)) {
+                currentList.remove(i);
                 return true;
             }
         }

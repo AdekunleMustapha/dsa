@@ -120,7 +120,6 @@ public class BinarySearchTree {
 
     // gets the lowest value in the right branch
     private int successor(Node root) {
-        root = root.right;
         while(root.left != null) {
             root = root.left;
         }
@@ -129,7 +128,6 @@ public class BinarySearchTree {
 
     // gets the highest value in the left branch
     private int predecessor(Node root) {
-        root = root.left;
         while(root.right != null) {
             root = root.right;
         }
